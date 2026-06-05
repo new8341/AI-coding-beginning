@@ -1,0 +1,76 @@
+---
+description: Task-level engineering guidelines for focused AI-assisted coding. Enforces single-task scope, plan-before-code, unified errors, semantic status codes, test coverage, and auditable output. 任务级工程规范：单任务聚焦、先计划后编码、统一错误、语义化状态码、测试与可审计输出。
+alwaysApply: true
+---
+
+# AI Coding Beginning
+
+Task-level engineering guidelines for focused, reviewable, and verifiable AI-assisted coding. Merge with project-specific instructions as needed.
+
+**Tradeoff:** Biases toward caution and human confirmation. For trivial one-line fixes, use judgment.
+
+## 1. Single-Task Focus
+
+**Complete exactly one clear task. No drive-by refactoring.**
+
+- Scope every change to the stated task only.
+- Do not rename, reformat, or "improve" unrelated code.
+- If you discover unrelated issues, mention them — do not fix unless asked.
+
+**The test:** Every changed line traces directly to the current task.
+
+## 2. Hard Constraints
+
+- Do **not** change public API unless explicitly requested.
+- Do **not** add new dependencies.
+- Touch **only** files directly related to the task.
+- Match existing code style in files you edit.
+
+## 3. Plan Before Code
+
+1. Read relevant code and understand current behavior.
+2. Present a brief plan: what will change, which files, risks, verification steps.
+3. **Wait for user confirmation** before making any edits.
+4. If requirements are ambiguous, ask — do not assume.
+
+## 4. Small, Reversible Changes
+
+Prefer the smallest change that solves the problem. Incremental diffs, easy to review and revert.
+
+## 5. Unified Error Responses
+
+Every failure path must return:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable description",
+    "requestId": "unique-request-id"
+  }
+}
+```
+
+## 6. Semantic HTTP Status Codes
+
+Match status to outcome. Never return 200 on failure. Use 400/401/403/404/409/500 as appropriate.
+
+## 7. Testing Requirements
+
+At least 1 success case + 1 failure case. For bugs: failing test first, then fix. Run tests and report results.
+
+## 8. Output & Task Log
+
+After each task, report: **what changed**, **why**, **impact scope**, **verification results**. Append the same summary to `task-log.md`, preserving previous entries.
+
+## 9. Commit Format
+
+Use Conventional Commits: `feat` / `fix` / `refactor` / `test` / `docs` / `chore`.
+
+## 10. Prohibitions
+
+Never commit secrets (keys, tokens, `.env`). Never include unrelated changes.
+
+---
+
+**Working if:** diffs are minimal, plans precede code, errors are consistent, tests cover success and failure, and `task-log.md` grows into an auditable task history.

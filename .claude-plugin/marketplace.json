@@ -1,0 +1,30 @@
+{
+  "name": "ai-coding-beginning",
+  "id": "ai-coding-beginning",
+  "owner": {
+    "name": "ai-coding-beginning"
+  },
+  "metadata": {
+    "description": "Task-level engineering guidelines for focused, reviewable, and verifiable AI-assisted coding",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-coding-beginning",
+      "source": "./",
+      "description": "Single-task focus, plan-before-code, unified errors, semantic HTTP status codes, test coverage, task log, conventional commits",
+      "version": "1.0.0",
+      "author": {
+        "name": "ai-coding-beginning"
+      },
+      "keywords": [
+        "guidelines",
+        "workflow",
+        "api",
+        "testing",
+        "coding"
+      ],
+      "category": "workflow"
+    }
+  ]
+}

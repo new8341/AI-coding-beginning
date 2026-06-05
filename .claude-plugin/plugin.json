@@ -1,0 +1,11 @@
+{
+  "name": "ai-coding-beginning",
+  "description": "Task-level engineering guidelines for focused AI-assisted coding: single-task scope, plan-before-code, unified errors, semantic status codes, test coverage, and auditable output",
+  "version": "1.0.0",
+  "author": {
+    "name": "ai-coding-beginning"
+  },
+  "license": "MIT",
+  "keywords": ["guidelines", "workflow", "api", "testing", "coding"],
+  "skills": ["./skills/ai-coding-beginning"]
+}
